@@ -1,26 +1,26 @@
 class Cohesion < Formula
   desc "Self-hosted file service for browsing and sharing files"
   homepage "https://github.com/lteawoo/Cohesion"
-  version "0.10.0"
+  version "0.11.0"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.10.0/cohesion_0.10.0_apple_darwin_arm64.tar.gz"
-      sha256 "da3349337a98b242f6119533c2335b30bf6097e743cc427a239134b6d0ff148c"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.11.0/cohesion_0.11.0_apple_darwin_arm64.tar.gz"
+      sha256 "2bb51b2faecc14c7b7b06166f76784e9931b025712e5ea3b8f79b7eea0a9b80b"
     else
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.10.0/cohesion_0.10.0_apple_darwin_amd64.tar.gz"
-      sha256 "1295a0cd093436c65f83eb9a2b3a227261b233443c191b6bd6f0f147e11e58e2"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.11.0/cohesion_0.11.0_apple_darwin_amd64.tar.gz"
+      sha256 "d68bff0a6c1205bd3604866c589a87c699af84b1f3fef41a7adec4d4ec9f7994"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.10.0/cohesion_0.10.0_linux_arm64.tar.gz"
-      sha256 "831176429029b8a61a627d02a5210e98da8a5e6f59f913daab7f2f77ec578fa2"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.11.0/cohesion_0.11.0_linux_arm64.tar.gz"
+      sha256 "15cf06f7cef456241e6aa53be3facc8954c333f2d0086537187acfd9672be768"
     else
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.10.0/cohesion_0.10.0_linux_amd64.tar.gz"
-      sha256 "3fd0a38ca95a7e43326e907c3152b152a31ae9c416bee434876cae85e73eda06"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.11.0/cohesion_0.11.0_linux_amd64.tar.gz"
+      sha256 "9e576f1cb20f229e9c944609ed3147caffad36a6b41445c5a7c24a3dcf2848f4"
     end
   end
 
