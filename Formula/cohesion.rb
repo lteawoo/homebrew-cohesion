@@ -1,26 +1,26 @@
 class Cohesion < Formula
   desc "Self-hosted file service for browsing and sharing files"
   homepage "https://github.com/lteawoo/Cohesion"
-  version "0.9.2"
+  version "0.9.3"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.2/cohesion_0.9.2_apple_darwin_arm64.tar.gz"
-      sha256 "ace6e6edadc4c7a129ebb7e3874257dca60361965917b3de97157447eefe27db"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.3/cohesion_0.9.3_apple_darwin_arm64.tar.gz"
+      sha256 "0cfa14ee82f89a84b1142a6a178e3da7895c01d805c64b6b2887a4f29b16ee62"
     else
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.2/cohesion_0.9.2_apple_darwin_amd64.tar.gz"
-      sha256 "7ac651e7816423b28e2f9d6733a18609da879a05f1278e360c99814157ff4501"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.3/cohesion_0.9.3_apple_darwin_amd64.tar.gz"
+      sha256 "459a523cfb90a0252a8848d52908cd72e984a5c3714f3a57e28638211e158594"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.2/cohesion_0.9.2_linux_arm64.tar.gz"
-      sha256 "675eb2c28d363fd15cb36c76f85bf2500b7af6491ddd7ec0ee5e540ed4c62498"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.3/cohesion_0.9.3_linux_arm64.tar.gz"
+      sha256 "d6ab0dedb5e5b59a06152ea25295e780b55d84d83fd54f8c51f5c24d99398429"
     else
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.2/cohesion_0.9.2_linux_amd64.tar.gz"
-      sha256 "fcd95f36dd493f249f0f1c0711642bdd89617ddd1764272b1e72ee0f7a90e277"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.9.3/cohesion_0.9.3_linux_amd64.tar.gz"
+      sha256 "5ff076e3cfa489ed69597197f24c54be19340fbc2622c67f8554622a3ec83575"
     end
   end
 
@@ -40,7 +40,13 @@ class Cohesion < Formula
 
   service do
     run [opt_bin/"cohesion"]
-    environment_variables COHESION_RUNTIME_ROOT: (var/"cohesion/runtime").to_s
+    service_env = { COHESION_RUNTIME_ROOT: (var/"cohesion/runtime").to_s }
+    if OS.linux?
+      # Keep using state prepared for an existing service account.
+      legacy_config = Pathname.new("/var/lib/cohesion/config/config.prod.yaml")
+      service_env[:COHESION_STATE_ROOT] = (legacy_config.readable? ? "/var/lib/cohesion" : (var/"cohesion").to_s)
+    end
+    environment_variables service_env
     working_dir (var/"cohesion").to_s
     keep_alive true
     log_path var/"log/cohesion.log"
@@ -49,14 +55,10 @@ class Cohesion < Formula
 
   def caveats
     <<~EOS
-      Cohesion config path:
-        ~/.cohesion/config/config.prod.yaml
-
-      Cohesion data path:
-        ~/.cohesion/data/cohesion.db
-
-      Cohesion secrets path:
-        ~/.cohesion/secrets/
+      Cohesion stores config/, data/ and secrets/ under its state directory.
+      macOS: ~/.cohesion
+      Linux services: #{var}/cohesion, or /var/lib/cohesion for an existing readable installation.
+      Set COHESION_STATE_ROOT to the same directory when running password recovery on Linux.
 
       Start the service:
         brew services start cohesion
