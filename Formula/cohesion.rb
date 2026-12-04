@@ -1,26 +1,26 @@
 class Cohesion < Formula
   desc "Self-hosted file service for browsing and sharing files"
   homepage "https://github.com/lteawoo/Cohesion"
-  version "0.22.0"
+  version "0.23.0"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.22.0/cohesion_0.22.0_apple_darwin_arm64.tar.gz"
-      sha256 "992a134dcb9618a2093d55258951d0a52849032d1361169fc5fc076cf6fc8e43"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.23.0/cohesion_0.23.0_apple_darwin_arm64.tar.gz"
+      sha256 "c63ef3cf69aac87c25354c2ed68010c5128e332f44a2f292a94bb9a6ec26bd6b"
     else
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.22.0/cohesion_0.22.0_apple_darwin_amd64.tar.gz"
-      sha256 "f5b81bf9cf28e51dc0c88305aaca1551d22667bb4b742351e9e0b66c66f331fb"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.23.0/cohesion_0.23.0_apple_darwin_amd64.tar.gz"
+      sha256 "0d40461f628756cf1095c3328e38e88f591e04840ceed3c82fe6cee1bef578ff"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.22.0/cohesion_0.22.0_linux_arm64.tar.gz"
-      sha256 "4d6da16e5aa419821f9980e048962060a85e725914b059638d861c39930a9d81"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.23.0/cohesion_0.23.0_linux_arm64.tar.gz"
+      sha256 "07c79616d3b295cc36ac293cee9baba3f80e14e12d845e43979411226870fb14"
     else
-      url "https://github.com/lteawoo/Cohesion/releases/download/v0.22.0/cohesion_0.22.0_linux_amd64.tar.gz"
-      sha256 "772f9c279be327af2f46ca63702235a7f41e2a41104b6a2c5eb3a2fcd9af5a8d"
+      url "https://github.com/lteawoo/Cohesion/releases/download/v0.23.0/cohesion_0.23.0_linux_amd64.tar.gz"
+      sha256 "efa15066c75fa3e068a3f82090dfc858a5d64aae23bd0ed9a5837ee59cf11329"
     end
   end
 
@@ -28,6 +28,7 @@ class Cohesion < Formula
     bin.install "cohesion"
     bin.install "cohesion-updater"
     pkgshare.install "README.md"
+    pkgshare.install "PDF-RENDERER.txt" if File.exist?("PDF-RENDERER.txt")
     pkgshare.install "config/config.prod.yaml"
   end
 
